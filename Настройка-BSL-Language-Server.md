@@ -13,16 +13,21 @@ _Изменить имя файла и его расположение можн�
 
 * Устанавливает язык сообщений диагностик - английский;
 * Изменяет настройку диагностики [LineLength - Ограничение на длину строки](../diagnostics/LineLength.md), устанавливая предел длины строки в 140 символов;
-* Отключает диагностику [MethodSize - Ограничение на размер метода](../diagnostics/MethodSize.md).
+* Отключает диагностику [MethodSize - Ограничение на размер метода](../diagnostics/MethodSize.md);
+* Включает расчет диагностик в непрерывном режиме (computeTrigger = onType)
 
 ```json
 {
-  "diagnosticLanguage": "en",
+  "$schema": "https://1c-syntax.github.io/bsl-language-server/configuration/schema.json",
+  "language": "en",
   "diagnostics": {
-    "LineLength": {
-      "maxLineLength": 140
-    },
-    "MethodSize": false
+    "computeTrigger": "onType",
+    "parameters": {
+      "LineLength": {
+        "maxLineLength": 140
+      },
+      "MethodSize": false
+    }
   }
 }
 ```
